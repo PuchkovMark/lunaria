@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lunaria · Тестирование"
+  short_description: "Найти регрессии в маршрутах, браузерах, PWA и VK"
+  default_prompt: "С помощью $lunaria-qa проверь откат после тайного финала и продолжение игры после перезагрузки."

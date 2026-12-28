@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lunaria · План фичи"
+  short_description: "Сравнить подходы, последствия и риски изменения"
+  default_prompt: "Используй $create-plan для составления плана по утверждённой задаче."

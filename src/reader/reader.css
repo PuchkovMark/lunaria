@@ -1,0 +1,251 @@
+/* Чтение */
+.reader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  flex-direction: column;
+  align-self: stretch;
+  padding: calc(var(--top) + var(--nav) + 32px) var(--side) var(--bottom);
+}
+.tap-zone {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.line {
+  width: min(100%, 820px);
+  padding: 26px 6% 52px;
+  min-height: 210px;
+  display: grid;
+  align-content: center;
+}
+.line p,
+.ending p {
+  font:
+    500 var(--reading)/1.65 'Manrope Variable',
+    sans-serif;
+  color: #fff6e8;
+  letter-spacing: 0.005em;
+  text-wrap: pretty;
+}
+.speaker {
+  gap: 14px;
+  margin-bottom: 10px;
+  font-size: 0.84rem;
+}
+.speaker .star {
+  width: 10px;
+  height: 10px;
+}
+.speaker .star:only-child {
+  width: 18px;
+  height: 18px;
+}
+.speaker::before,
+.speaker::after {
+  content: '';
+  height: 1px;
+  width: 70px;
+  background: linear-gradient(90deg, transparent, #e9b978b3);
+}
+.speaker::after {
+  transform: rotate(180deg);
+}
+.note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #ffdfa7;
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  font-weight: 580;
+}
+.words {
+  animation: reveal 0.36s ease-out;
+}
+.next {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border-radius: inherit;
+}
+.next span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  position: absolute;
+  right: 28px;
+  bottom: 18px;
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+.next:hover span {
+  color: var(--ivory);
+}
+.next svg {
+  animation: next 1.7s ease-in-out infinite;
+}
+.choosing .line {
+  padding: 26px clamp(20px, 4vw, 45px) 30px;
+  width: min(100%, 725px);
+}
+.options {
+  display: grid;
+  gap: 11px;
+  margin-top: 20px;
+}
+.option {
+  background: linear-gradient(105deg, #a4375322, #b452612b, #81264630);
+  font-size: calc(0.82 * var(--reading));
+  gap: 14px;
+}
+.option svg:first-child {
+  margin-right: auto;
+  width: 12px;
+  height: 12px;
+}
+.option svg:last-child {
+  margin-left: auto;
+  width: 17px;
+  color: var(--gold);
+}
+.option:hover {
+  background-color: #77203d;
+  box-shadow: 0 3px 20px #0002;
+}
+.ending {
+  width: min(760px, 100%);
+  padding: 32px clamp(25px, 5vw, 60px);
+}
+.ending h2 {
+  margin: 12px 0;
+}
+.ending .outline {
+  min-height: 44px;
+}
+.journal {
+  text-align: left;
+  font-size: calc(var(--prose) * 0.88);
+  line-height: 1.65;
+  max-height: 48dvh;
+  overflow-y: auto;
+  padding: 0 10px;
+  scrollbar-color: #ebbd87 #1a1526;
+  scrollbar-width: thin;
+}
+.journal > div + div {
+  margin-top: 18px;
+}
+.journal strong {
+  display: block;
+  color: var(--gold);
+}
+.chosen {
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 650;
+}
+@keyframes next {
+  50% {
+    transform: translateX(4px);
+  }
+}
+@media (max-width: 660px) {
+  .line {
+    padding: 23px 23px 50px;
+    min-height: 190px;
+  }
+  .line p,
+  .ending p {
+    line-height: 1.57;
+  }
+  .speaker {
+    letter-spacing: 0.13em;
+    font-size: 0.78rem;
+    gap: 10px;
+  }
+  .speaker::before,
+  .speaker::after {
+    width: 40px;
+  }
+  .choosing .line {
+    padding: 22px 17px 20px;
+  }
+  .option {
+    padding: 9px 12px;
+    gap: 7px;
+    font-size: calc(0.88 * var(--reading));
+    min-height: 50px;
+  }
+  .options {
+    gap: 9px;
+    margin-top: 16px;
+  }
+  .ending {
+    padding: 26px 20px;
+  }
+  .ending h2 {
+    font-size: 1.92rem;
+  }
+  .line,
+  .ending {
+    border-radius: 15px;
+  }
+}
+@media (max-width: 360px) {
+  .large .reader:not(.choosing) .line {
+    padding-inline: 16px;
+  }
+  .large .reader,
+  .reader.choosing {
+    padding-top: calc(var(--top) + var(--nav) + 12px);
+  }
+  .choosing .line {
+    padding: 17px 14px;
+  }
+  .choosing .option {
+    padding-inline: 8px;
+    gap: 5px;
+  }
+}
+@media (max-height: 640px) and (min-aspect-ratio: 1/1), (max-height: 500px) {
+  .line {
+    min-height: 0;
+    width: min(90%, 760px);
+    padding: 16px 30px 34px;
+  }
+  .speaker {
+    margin-bottom: 6px;
+    font-size: 0.73rem;
+  }
+  .line p,
+  .ending p {
+    line-height: 1.39;
+  }
+  .next span {
+    bottom: 10px;
+  }
+  .choosing .line,
+  .ending {
+    padding: 15px 18px;
+  }
+  .options {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 12px;
+    gap: 8px;
+  }
+  .option {
+    font-size: 0.92rem;
+    min-height: 44px;
+    padding: 7px;
+    gap: 6px;
+  }
+  .reader {
+    padding-top: calc(var(--top) + var(--nav) + 10px);
+  }
+}

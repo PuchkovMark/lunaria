@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lunaria · Завершение задачи"
+  short_description: "Сверить результат с требованиями и закрыть задачу"
+  default_prompt: "Используй $sync-specs после успешного ревью утверждённого изменения."

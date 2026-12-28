@@ -1,0 +1,141 @@
+.cloud-link,
+.account li {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 14px;
+  text-align: left;
+  font-size: 1rem;
+}
+.cloud-link {
+  border-block: 1px solid #eac29038;
+  padding: 13px 0;
+  margin-bottom: 20px;
+}
+.cloud-link svg,
+.account svg {
+  width: 21px;
+  color: var(--gold);
+}
+.cloud-link span {
+  flex: 1;
+}
+.cloud-link svg:last-child {
+  width: 17px;
+}
+.cloud-link small,
+.account small {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--fine);
+  margin-top: 4px;
+  line-height: 1.5;
+  font-weight: normal;
+}
+.cloud-link:hover span {
+  color: var(--gold);
+}
+.account .reader-name {
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+.account .reader-name + p {
+  margin-top: 2px;
+}
+.account .fine {
+  text-wrap: pretty;
+}
+.account form,
+.account label,
+.account .outline {
+  display: grid;
+  width: 100%;
+  gap: 6px;
+  margin-top: 18px;
+}
+.account label,
+.account form small {
+  text-align: left;
+}
+.account form {
+  margin: 4px 0;
+}
+.account input {
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 12px;
+  background: #0b071988;
+  font-size: 16px;
+  width: 100%;
+  min-width: 0;
+}
+.account .outline {
+  background: #95334a44;
+}
+.account .link {
+  margin: 9px auto 0;
+  min-height: 44px;
+  display: flex;
+}
+.account .outline:hover {
+  background: #95334a88;
+}
+.account button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.account ul,
+.account section,
+.empty-cloud {
+  padding: 18px 0;
+  margin: 18px 0 8px;
+  border-block: 1px solid #eac29038;
+}
+.account li + li {
+  margin-top: 18px;
+}
+.account li {
+  align-items: flex-start;
+}
+.account .empty-cloud p {
+  margin-top: 0;
+}
+.account [role='alert'] {
+  color: #ffbbba;
+}
+@media (max-width: 420px) {
+  .cloud-link {
+    gap: 8px;
+    font-size: 0.91rem;
+  }
+  .cloud-link svg:last-child {
+    display: none;
+  }
+  .account .outline {
+    padding: 11px 8px;
+  }
+}
+.account .vk-login {
+  background: #1265c5;
+  color: white;
+  border: 1px solid #86bdff;
+}
+.account .vk-login:hover {
+  background: #0957b3;
+}
+@media (max-width: 335px), (max-height: 600px) {
+  .account form,
+  .account label {
+    margin-top: 6px;
+  }
+  .account .outline {
+    margin-top: 11px;
+    min-height: 45px;
+  }
+  .account input {
+    padding: 9px;
+  }
+  .account .link {
+    margin-top: 3px;
+  }
+}

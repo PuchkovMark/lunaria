@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lunaria · Движок"
+  short_description: "Разработать механику, проверить откат и сохранения"
+  default_prompt: "С помощью $lunaria-engine проверь, как изменение условий выбора повлияет на старые сохранения."

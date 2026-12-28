@@ -1,0 +1,10 @@
+services:
+  app:
+    environment:
+      VK_APP_ID: "126374"
+      VK_APP_SECRET: demo-lunaria-synthetic
+      VK_ID_CLIENT_ID: "126374"
+      PUBLIC_ORIGIN: "http://127.0.0.1:${LUNARIA_PORT:?}"
+      NODE_OPTIONS: "--import=/fixtures/vkid.mjs"
+    volumes:
+      - ./tests/cloud/vkid.mjs:/fixtures/vkid.mjs:ro

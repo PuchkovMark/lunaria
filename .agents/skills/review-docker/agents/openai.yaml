@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lunaria · Проверка Docker"
+  short_description: "Проверить запуск, данные и границы контейнеров"
+  default_prompt: "Используй $review-docker для проверки сборки и сохранений на единственном стенде Lunaria без запуска копий."

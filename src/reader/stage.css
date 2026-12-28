@@ -1,0 +1,444 @@
+.backdrop,
+.shade,
+.air,
+.bars,
+.shot,
+.cinema {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.backdrop {
+  z-index: -4;
+  background: #0c0c1c;
+}
+.backdrop img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+.backdrop [data-art='cover'] {
+  object-position: 76% 24%;
+}
+.backdrop [data-art='canal'] {
+  object-position: 55% 42%;
+}
+.backdrop [data-art='letter'] {
+  object-position: 54% 47%;
+}
+.backdrop [data-art='ball'] {
+  object-position: 47% 30%;
+}
+.backdrop .incoming:not(:only-child) {
+  animation: reveal 0.65s ease-out;
+}
+.home .backdrop .incoming {
+  animation: none;
+}
+.shade {
+  z-index: -3;
+  background: linear-gradient(
+    #0708177a 0%,
+    transparent 22%,
+    transparent 45%,
+    #07051460 75%,
+    #070514cb
+  );
+}
+
+.air {
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* Катсцены */
+.cinema {
+  z-index: -2;
+  pointer-events: auto;
+  isolation: isolate;
+  background: #090713;
+}
+.film .air {
+  z-index: 1;
+}
+.bars {
+  background: linear-gradient(
+    #08071785 0%,
+    transparent 19%,
+    transparent 48%,
+    #030209ba 80%,
+    #070510 98%
+  );
+}
+.shot {
+  display: grid;
+  place-items: center;
+  animation: reveal 0.8s both;
+}
+.shot p {
+  position: absolute;
+  bottom: calc(var(--bottom) + var(--nav) + 5.4svh);
+  width: min(850px, 85%);
+  font: italic 500 clamp(1.8rem, 3.3vw, 3.4rem)/1.14 var(--serif);
+  text-align: center;
+  color: #fff2db;
+  text-wrap: balance;
+  text-shadow:
+    0 3px 8px #070511,
+    0 1px 2px #070511;
+  animation: caption 0.9s ease-out both;
+}
+.dial {
+  position: absolute;
+  top: 14%;
+  width: min(49svh, 80vw);
+  color: #ffeab8;
+  filter: drop-shadow(0 1px 8px #e06d36);
+  animation: dial 3s ease both;
+}
+.hand {
+  transform-origin: 50% 50%;
+  animation: tick 2.3s steps(4) both;
+}
+.flare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 38%, #fff2c5df 0, #fff5d644 14%, transparent 57%);
+  mix-blend-mode: screen;
+  animation: glow 3s ease-out both;
+}
+.movie-controls {
+  position: absolute;
+  left: var(--side);
+  right: var(--side);
+  bottom: var(--bottom);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  justify-items: start;
+  gap: 10px;
+}
+.movie-controls button:last-child {
+  justify-self: end;
+}
+.movie-controls .link {
+  color: #ffead2;
+  font-size: 0.93rem;
+}
+.movie-controls .link svg {
+  width: 16px;
+}
+.frames {
+  display: flex;
+  justify-self: center;
+  gap: 9px;
+  align-items: center;
+}
+.frames span {
+  width: 20px;
+  height: 1px;
+  display: grid;
+  place-items: center;
+  background: #ffe5c854;
+}
+.frames .lit {
+  background: #f4cf97;
+}
+.frames .lit:has(svg) {
+  width: 12px;
+  height: 12px;
+  background: none;
+}
+.frames .star {
+  width: 12px;
+  height: 12px;
+}
+@keyframes caption {
+  from {
+    transform: translateY(9px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes dial {
+  0% {
+    opacity: 0;
+    transform: rotate(-8deg);
+  }
+  40%,
+  78% {
+    opacity: 0.93;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes tick {
+  from {
+    transform: rotate(-24deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+@keyframes glow {
+  0% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.84;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.still :is(.dial, .flare) {
+  display: none;
+}
+
+@media (max-aspect-ratio: 1/1) and (min-height: 501px), (max-width: 640px) and (min-height: 501px) {
+  .reading .backdrop [data-art='cover'] {
+    object-position: 84% 27%;
+  }
+  .reading .backdrop [data-art='letter'] {
+    object-position: 56% 38%;
+  }
+  .reading:not(.film) .backdrop {
+    bottom: 12%;
+    mask-image: linear-gradient(#000 86%, transparent);
+  }
+  .film .backdrop [data-art='letter'] {
+    object-position: 55% 40%;
+  }
+}
+@media (max-width: 660px) {
+  .shot p {
+    font-size: clamp(1.65rem, 7.8vw, 2.5rem);
+    width: 90%;
+  }
+  .movie-controls {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 6px;
+  }
+  .frames {
+    gap: 5px;
+  }
+  .frames span {
+    width: 12px;
+  }
+  .movie-controls .link {
+    font-size: 0.81rem;
+    gap: 6px;
+  }
+}
+@media (max-width: 360px) {
+  .movie-controls .link svg {
+    display: none;
+  }
+}
+@media (max-height: 640px) and (min-aspect-ratio: 1/1), (max-height: 500px) {
+  .shot p {
+    bottom: 20svh;
+  }
+}
+.candle {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 15% 45%, #ffbd4d99, transparent 48%);
+  mix-blend-mode: screen;
+  animation: candle 0.84s infinite alternate;
+}
+@keyframes candle {
+  0%,
+  58% {
+    opacity: 0.15;
+  }
+  33%,
+  80% {
+    opacity: 0.48;
+  }
+  62%,
+  100% {
+    opacity: 0.32;
+  }
+}
+.lights {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+}
+.lights i {
+  position: absolute;
+  width: clamp(54px, 11vw, 200px);
+  aspect-ratio: 1;
+  bottom: 0;
+  background: radial-gradient(circle, #ffce84 0, #ffdc9188 45%, transparent 67%);
+  filter: blur(9px);
+  animation: drift 3.6s ease-in infinite;
+}
+@keyframes drift {
+  0% {
+    transform: translate(0, 100%);
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.46;
+  }
+  100% {
+    transform: translate(-33vw, -80svh) scale(0.4);
+    opacity: 0;
+  }
+}
+.still :is(.lights, .candle) {
+  display: none;
+}
+
+.backdrop [data-art='plate'] {
+  object-position: 76% 30%;
+}
+.backdrop [data-art='varia'] {
+  object-position: 39% 30%;
+}
+
+/* Кадр целиком виден и на узких экранах. Та же рамка остаётся при ручном чтении. */
+.film-light {
+  position: absolute;
+  inset: -48px;
+  background: center / cover;
+  filter: blur(40px);
+  opacity: 0.19;
+}
+.projection {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  grid-template-rows: 1fr auto 1fr;
+}
+.projection h2 {
+  color: var(--gold);
+  text-align: center;
+  align-self: end;
+  margin-bottom: clamp(14px, 4svh, 40px);
+  font-size: clamp(1.5rem, 6.4vw, 2.25rem);
+}
+.screen {
+  width: min(100%, 1280px, 136svh);
+  aspect-ratio: 16 / 9;
+  position: relative;
+  background: #151222;
+  box-shadow:
+    0 0 0 1px #eec08454,
+    0 20px 65px #070513b5;
+}
+.screen :is(img, video) {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+.start-video {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: 48px;
+  padding: 0 21px;
+  border-radius: 25px;
+  background: #120e21ec;
+  border: 1px solid var(--gold);
+}
+.captions {
+  align-self: start;
+  width: min(90%, 820px);
+  text-align: center;
+  text-wrap: balance;
+  position: relative;
+  margin-top: clamp(14px, 3.5svh, 30px);
+  line-height: 1.4;
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  color: #fff6e7;
+  text-shadow: 0 2px 6px #130a18;
+}
+.captions small {
+  display: block;
+  color: var(--gold);
+  margin-bottom: 0.55em;
+}
+.large .captions {
+  font-size: clamp(1.16rem, 2vw, 1.65rem);
+}
+.screening .movie-controls {
+  grid-template-columns: 1fr auto 1fr;
+}
+.movie-controls .film-text,
+.page-count {
+  justify-self: center;
+  color: var(--gold);
+}
+@media (min-aspect-ratio: 1/1), (max-height: 480px) {
+  .projection {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+  .projection h2 {
+    display: none;
+  }
+  .screen {
+    width: min(100%, 177.78svh);
+  }
+  .captions {
+    position: absolute;
+    bottom: calc(var(--bottom) + var(--nav) + 12px);
+    width: fit-content;
+    max-width: min(92%, 820px);
+    background: #0c0917ce;
+    padding: 0.28em 0.8em;
+    border-radius: 0.42em;
+  }
+  .screening .movie-controls {
+    background: linear-gradient(transparent, #080617bc 46%, #080617ef);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 42px var(--side) var(--bottom);
+    pointer-events: none;
+  }
+  .screening .movie-controls button {
+    pointer-events: auto;
+  }
+  .screening .captions {
+    z-index: 1;
+    pointer-events: none;
+  }
+}
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 1/1) {
+  .projection h2 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+  .screen {
+    width: min(100%, 97svh);
+  }
+  .captions {
+    margin-top: 8px;
+  }
+}
+@media (max-height: 440px) {
+  .screening .captions {
+    font-size: 0.94rem;
+    bottom: calc(var(--bottom) + var(--nav) + 7px);
+  }
+  .large .screening .captions {
+    font-size: 1.07rem;
+  }
+}

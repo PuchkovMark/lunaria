@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lunaria · Интерфейс"
+  short_description: "Проверить вёрстку и доступность сцен на телефоне"
+  default_prompt: "С помощью $lunaria-ui сравни сцену decide с двумя и четырьмя вариантами на экране телефона."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lunaria · Ревью кода"
+  short_description: "Оценить архитектуру, риски, код и проверки"
+  default_prompt: "Используй $review для ревью src, зафиксируй приоритеты и не изменяй исходники."

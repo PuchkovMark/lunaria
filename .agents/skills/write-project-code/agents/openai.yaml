@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lunaria · Написание кода"
+  short_description: "Основной навык разработки на TypeScript и React"
+  default_prompt: "Используй $write-project-code для реализации изменения на TypeScript или React с тестами."

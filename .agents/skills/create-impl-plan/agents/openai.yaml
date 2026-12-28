@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lunaria · План реализации"
+  short_description: "Разбить утверждённый подход на проверяемые шаги"
+  default_prompt: "Используй $create-impl-plan для подготовки шагов и проверок по утверждённому плану фичи."

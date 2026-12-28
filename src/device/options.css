@@ -1,0 +1,65 @@
+.paper .row,
+.paper .range {
+  display: flex;
+  text-align: left;
+  justify-content: space-between;
+  font-size: 1rem;
+  min-height: 54px;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.paper .range {
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin-bottom: 10px;
+}
+.range span {
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+}
+input[type='range'] {
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #f4cf97;
+}
+input[role='switch'] {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  background: #090b1b;
+  border: 1px solid #f8c48a88;
+  width: 48px;
+  height: 28px;
+  border-radius: 20px;
+  flex-shrink: 0;
+  margin: 0;
+  cursor: pointer;
+}
+input[role='switch']::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: var(--gold);
+  border-radius: 100%;
+  margin-left: 4px;
+  transition: transform 0.2s;
+}
+input[role='switch']:checked {
+  background: #f4cf97;
+}
+input[role='switch']:checked::before {
+  transform: translateX(20px);
+  background: #461b30;
+}
+input[role='switch']:disabled {
+  opacity: 0.6;
+}
+@media (max-width: 660px) {
+  .paper .range,
+  .paper .row {
+    font-size: 0.96rem;
+  }
+}

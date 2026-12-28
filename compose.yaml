@@ -1,0 +1,64 @@
+name: lunaria
+
+services:
+  db:
+    build:
+      context: .
+      target: database
+    restart: unless-stopped
+    network_mode: none
+    environment:
+      POSTGRES_DB: lunaria
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        export POSTGRES_PASSWORD="$$(head -c 32 /dev/urandom | base64)"
+        exec docker-entrypoint.sh postgres -c listen_addresses= -c hba_file=/etc/lunaria/pg_hba.conf
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - socket:/var/run/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "psql -U lunaria -d lunaria -Atqc 'SELECT 1' | grep -qx 1"]
+      interval: 5s
+      timeout: 3s
+      start_period: 8s
+      retries: 8
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  app:
+    build:
+      context: .
+      target: app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: /var/run/postgresql
+      PGDATABASE: lunaria
+      PGUSER: lunaria
+      VK_APP_ID: ${VK_APP_ID:-}
+      VK_APP_SECRET: ${VK_APP_SECRET:-}
+      VK_ID_CLIENT_ID: ${VK_ID_CLIENT_ID:-}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    ports:
+      - "127.0.0.1:${LUNARIA_PORT:-4174}:4173"
+    volumes:
+      - socket:/var/run/postgresql:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4173/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 4s
+      start_period: 5s
+      retries: 4
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  postgres:
+    # На рабочей машине используем существующий том независимо от жизненного цикла Compose.
+    name: ${COMPOSE_PROJECT_NAME}_postgres
+    external: ${LUNARIA_POSTGRES_EXTERNAL:-false}
+  socket:

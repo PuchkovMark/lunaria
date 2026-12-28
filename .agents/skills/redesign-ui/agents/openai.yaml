@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lunaria · Разработка интерфейса"
+  short_description: "Спроектировать понятный игровой экран и переходы"
+  default_prompt: "Используй $redesign-ui для реализации согласованного изменения интерфейса Lunaria."

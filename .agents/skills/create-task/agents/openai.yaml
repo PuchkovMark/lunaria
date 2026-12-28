@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lunaria · Задача"
+  short_description: "Описать цель, границы и условия приёмки задачи"
+  default_prompt: "Используй $create-task для подготовки задачи по новому запросу и остановись на её согласовании."

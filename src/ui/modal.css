@@ -1,0 +1,94 @@
+/* Окна поверх игры */
+dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--ivory);
+  width: min(535px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--top));
+  border-radius: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+dialog::backdrop {
+  background: #030413aa;
+  backdrop-filter: blur(7px);
+}
+dialog[open] {
+  animation: reveal 0.2s ease-out;
+}
+dialog.wide {
+  width: min(850px, calc(100vw - 32px));
+}
+.paper {
+  padding: 30px clamp(24px, 4.4vw, 42px);
+  background: radial-gradient(ellipse at top, #302034, transparent 65%), #100f20;
+  box-shadow:
+    inset 0 0 0 5px #100d20,
+    inset 0 0 0 6px #e9b97825;
+}
+.dialog-head {
+  margin-bottom: 23px;
+}
+.dialog-head .round {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  --nav: 40px;
+}
+.dialog-head h2 {
+  font-size: 2.25rem;
+  margin: 0 38px;
+  overflow-wrap: anywhere;
+}
+.paper p {
+  font-size: var(--prose);
+  line-height: 1.55;
+  margin-top: 14px;
+}
+.paper .eyebrow,
+.eyebrow {
+  font-size: 0.78rem;
+  color: var(--gold);
+}
+.paper .fine,
+.fine {
+  font-size: 0.9rem;
+  color: var(--fine);
+  line-height: 1.62;
+}
+.story-image {
+  width: 100%;
+  height: min(22svh, 180px);
+  object-fit: cover;
+  object-position: 50% 42%;
+  border-radius: 10px;
+}
+.paper .fine + .outline {
+  margin-top: 12px;
+}
+@media (max-width: 660px) {
+  .dialog-head h2 {
+    font-size: clamp(1.45rem, 7.5vw, 1.84rem);
+  }
+  .paper {
+    padding: 28px 22px;
+  }
+  .dialog-head .round {
+    right: 14px;
+    top: 15px;
+  }
+}
+@media (max-height: 370px) {
+  .dialog-head {
+    margin-bottom: 12px;
+  }
+  .paper {
+    padding-block: 18px;
+  }
+  .dialog-head .round {
+    top: 12px;
+  }
+}
